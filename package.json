@@ -1,0 +1,33 @@
+{
+  "name": "page-actions-browser",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/page-actions.umd.cjs",
+  "module": "./dist/page-actions.js",
+  "exports": {
+    ".": {
+      "import": "./dist/page-actions.js",
+      "require": "./dist/page-actions.umd.cjs"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "npm run fmt && npm run lint",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
+  },
+  "dependencies": {
+    "@pageactions/page-actions-js": "^0.10.0"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.47.0",
+    "oxlint": "^1.62.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.10"
+  }
+}
