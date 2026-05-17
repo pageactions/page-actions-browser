@@ -19,7 +19,7 @@
       window.pageActionsConfig = {
         siteId: "page-actions-browser-demo",
         accountId: "51081be9-581f-4d20-9b7a-91324f8ee358",
-        collector: "https://app.page-actions.com/collector",
+        collector: "https://app.page-actions.com/test-collector",
         group: "demo",
         verbose: true,
       };
@@ -41,8 +41,8 @@
   </head>
 
   <body>
-    <main>
-      <h1>Page Actions</h1>
+    <main style="min-height: 100vh">
+      <h1 id="page-header">Page Actions</h1>
       <p>An example of loading page actions library and sending page view and custom events.</p>
 
       <form action="" method="post">
@@ -62,9 +62,31 @@
       <h2>Leave page but same site link example</h2>
       <a href="/" onclick="pageAction('same_site_link')">Open other page link in current window</a>
     </main>
+    <div id="second-section" style="min-height: 100vh; background-color: #eee">
+      <h2>Second section</h2>
+      <div id="second-box" style="height: 100px; width: 100px; background-color: aqua">
+        On view event: view_second_box
+      </div>
+    </div>
+    <div id="third-section" style="min-height: 100vh; background-color: white">
+      <h2>Third section</h2>
+      <p>Some content</p>
+    </div>
+    <div id="long-section" style="min-height: 300vh; background-color: #eee">
+      <h2>Forth section - 3 times viewport height</h2>
+      <p>Some content</p>
+    </div>
     <script type="module" src="/src/main.ts" async></script>
     <script>
       pageAction("second_bodyEnd");
+    </script>
+    <script>
+      window.addEventListener("load", function () {
+        window.pageActionOnView("view_header", "page-header");
+        window.pageActionOnView("view_second_box", "second-box");
+        window.pageActionOnView("view_third_section", "third-section", { firstOnly: true });
+        window.pageActionOnView("view_forth_section", "long-section");
+      });
     </script>
   </body>
 </html>

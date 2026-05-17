@@ -1,7 +1,8 @@
 import { PageActions, type ActionOptions } from "@pageactions/page-actions-js";
-import type { PageActionFunction } from "./types/functions.type";
+import type { PageActionFunction, PageActionOnViewFunction } from "./types/functions.type";
 import type { PageActionsConfig } from "./types/config.type";
 import type { PageActionsQueue } from "./types/queue.type";
+import { createIntersectionCallback } from "./on_view/onViewMain";
 
 const version = "0.12.0";
 let verbose = true;
@@ -17,6 +18,7 @@ declare global {
     pageAction: PageActionFunction;
     pageActionsConfig?: PageActionsConfig;
     pageActionsQueue?: PageActionsQueue;
+    pageActionOnView: PageActionOnViewFunction;
   }
 }
 
@@ -34,6 +36,32 @@ if (verbose) {
 }
 pageActions.pageView();
 reportQueuedActions();
+
+// onView begin
+const observerOptions = {
+  root: null,
+  threshold: 0.1,
+} as IntersectionObserverInit;
+
+function pageActionOnView(type: string, elementId: string, options: ActionOptions = {}) {
+  const element = document.querySelector("#" + elementId);
+  if (element != null) {
+    new IntersectionObserver(
+      createIntersectionCallback(() => pageActions.action(type, options)),
+      observerOptions,
+    ).observe(element);
+  } else {
+    if (verbose) {
+      console.log(
+        `pageActionOnView: Provided element with id <${elementId}> not found in document`,
+      );
+    }
+  }
+}
+
+window.pageActionOnView = pageActionOnView;
+
+// onView end
 
 function initializePageActions(config: PageActionsConfig | undefined): PageActions {
   verbose = config?.verbose || false;
