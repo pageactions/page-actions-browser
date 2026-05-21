@@ -4,7 +4,7 @@ import type { PageActionsConfig } from "./types/config.type";
 import type { PageActionsQueue } from "./types/queue.type";
 import { createIntersectionCallback } from "./on_view/onViewMain";
 
-const version = "0.12.0";
+const version = "0.13.0";
 let verbose = true;
 
 export let pageActions: PageActions = initializePageActions(window.pageActionsConfig);
@@ -24,17 +24,11 @@ declare global {
 
 window.pageAction = pageAction;
 
-// install visibility change flush action
-addEventListener("visibilitychange", () => {
-  if (document.visibilityState != "visible") {
-    pageActions.flush();
-  }
-});
-
 if (verbose) {
   console.log(`Page Actions ${version} library initialized`);
 }
 pageActions.pageView();
+pageActions.registerVisibilityListener();
 reportQueuedActions();
 
 // onView begin
