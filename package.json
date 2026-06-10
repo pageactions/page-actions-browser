@@ -1,7 +1,7 @@
 {
   "name": "page-actions-browser",
-  "version": "0.11.0",
-  "private": true,
+  "version": "0.13.0",
+  "description": "Page Actions client for HTML script tag integration method",
   "type": "module",
   "main": "./dist/page-actions.umd.cjs",
   "module": "./dist/page-actions.js",
@@ -22,7 +22,7 @@
     "lint:fix": "oxlint --fix"
   },
   "dependencies": {
-    "@pageactions/page-actions-js": "file:../page-actions-js"
+    "@pageactions/page-actions-js": "^0.13.0"
   },
   "devDependencies": {
     "oxfmt": "^0.47.0",
