@@ -3,6 +3,7 @@ import type { PageActionFunction, PageActionOnViewFunction } from "./types/funct
 import type { PageActionsConfig } from "./types/config.type";
 import type { PageActionsQueue } from "./types/queue.type";
 import { createIntersectionCallback } from "./on_view/onViewMain";
+import type { PageActionsOnViewOptions } from "./types/viewOptions.type";
 
 const version = "0.13.0";
 let verbose = true;
@@ -32,13 +33,19 @@ pageActions.registerVisibilityListener();
 reportQueuedActions();
 
 // onView begin
-const observerOptions = {
-  root: null,
-  threshold: 0.1,
-} as IntersectionObserverInit;
 
-function pageActionOnView(type: string, elementId: string, options: ActionOptions = {}) {
+
+function pageActionOnView(
+  type: string,
+  elementId: string,
+  options: ActionOptions = {},
+  onViewOptions: PageActionsOnViewOptions = {},
+) {
   const element = document.querySelector("#" + elementId);
+    const observerOptions = {
+    root: null,
+    threshold: onViewOptions.threshold ?? 0.1,
+  } as IntersectionObserverInit;
   if (element != null) {
     new IntersectionObserver(
       createIntersectionCallback(() => pageActions.action(type, options)),

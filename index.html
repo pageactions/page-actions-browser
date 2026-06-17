@@ -65,6 +65,10 @@
       <div id="second-box" style="height: 100px; width: 100px; background-color: aqua">
         On view event: view_second_box
       </div>
+
+      <div id="show-full-box" style="height: 300px; width: 300px; background-color: blueviolet">
+        On view custom threshold 100%: view_full_box
+      </div>
     </div>
     <div id="third-section" style="min-height: 100vh; background-color: white">
       <h2>Third section</h2>
@@ -80,10 +84,12 @@
     </script>
     <script>
       window.addEventListener("load", function () {
-        window.pageActionOnView("view_header", "page-header");
-        window.pageActionOnView("view_second_box", "second-box");
+        window.pageActionOnView("view_header", "page-header", { firstOnly: true });
+        window.pageActionOnView("view_second_box", "second-box", { firstOnly: true });
+        window.pageActionOnView("view_full_box", "show-full-box", { firstOnly: true }, { threshold: 1.0 });
         window.pageActionOnView("view_third_section", "third-section", { firstOnly: true });
-        window.pageActionOnView("view_forth_section", "long-section");
+        window.pageActionOnView("view_forth_section", "long-section", { firstOnly: true });
+
       });
     </script>
   </body>
