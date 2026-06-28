@@ -7,5 +7,5 @@ export type PageActionOnViewFunction = (
   type: string,
   elementId: string,
   options: ActionOptions,
-  onViewOptions: PageActionsOnViewOptions | undefined
+  onViewOptions: PageActionsOnViewOptions | undefined,
 ) => void;

@@ -86,10 +86,14 @@
       window.addEventListener("load", function () {
         window.pageActionOnView("view_header", "page-header", { firstOnly: true });
         window.pageActionOnView("view_second_box", "second-box", { firstOnly: true });
-        window.pageActionOnView("view_full_box", "show-full-box", { firstOnly: true }, { threshold: 1.0 });
+        window.pageActionOnView(
+          "view_full_box",
+          "show-full-box",
+          { firstOnly: true },
+          { threshold: 1.0 },
+        );
         window.pageActionOnView("view_third_section", "third-section", { firstOnly: true });
         window.pageActionOnView("view_forth_section", "long-section", { firstOnly: true });
-
       });
     </script>
   </body>

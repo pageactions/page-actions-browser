@@ -34,7 +34,6 @@ reportQueuedActions();
 
 // onView begin
 
-
 function pageActionOnView(
   type: string,
   elementId: string,
@@ -42,7 +41,7 @@ function pageActionOnView(
   onViewOptions: PageActionsOnViewOptions = {},
 ) {
   const element = document.querySelector("#" + elementId);
-    const observerOptions = {
+  const observerOptions = {
     root: null,
     threshold: onViewOptions.threshold ?? 0.1,
   } as IntersectionObserverInit;
