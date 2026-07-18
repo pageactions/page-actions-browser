@@ -16,17 +16,12 @@
     <script>
       window.pageActionsConfig = {
         siteId: "page-actions-browser-demo",
-        accountId: "51081be9-581f-4d20-9b7a-91324f8ee358",
-        collector: "http://localhost:8084/collector",
-        group: "demo",
-        verbose: true,
+        accountId: "532ea1f7-1f8d-4af0-bf97-4747265c4895",
+        collector: "https://app.page-actions.com/collector",
+        verbose: true
       };
-      window.pageActionsQueue = [];
-      function pageAction(type, options = {}) {
-        var paq = window.pageActionsQueue;
-        paq.push([type, options]);
-        console.log("Page Action queued " + type);
-      }
+      window.pageActionsQueue=[];
+      function pageAction(){window.pageActionsQueue.push(arguments)}
     </script>
     <script>
       addEventListener("load", (event) => {
@@ -50,7 +45,7 @@
       </form>
 
       <h2>New tab link example</h2>
-      <a href="https://travelcost.eu" target="_blank">Open conversion link in new window</a>
+      <a href="https://travelcost.eu" target="_blank" onclick="pageAction('new_window_link')">Open conversion link in new window</a>
 
       <h2>Leave site link example</h2>
       <a href="https://travelcost.eu" onclick="pageAction('outbound_link')"
