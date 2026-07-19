@@ -17,11 +17,12 @@
       window.pageActionsConfig = {
         siteId: "page-actions-browser-demo",
         accountId: "532ea1f7-1f8d-4af0-bf97-4747265c4895",
-        collector: "https://app.page-actions.com/collector",
-        verbose: true
+        verbose: true,
       };
-      window.pageActionsQueue=[];
-      function pageAction(){window.pageActionsQueue.push(arguments)}
+      window.pageActionsQueue = [];
+      function pageAction() {
+        window.pageActionsQueue.push(arguments);
+      }
     </script>
     <script>
       addEventListener("load", (event) => {
@@ -45,7 +46,9 @@
       </form>
 
       <h2>New tab link example</h2>
-      <a href="https://travelcost.eu" target="_blank" onclick="pageAction('new_window_link')">Open conversion link in new window</a>
+      <a href="https://travelcost.eu" target="_blank" onclick="pageAction('new_window_link')"
+        >Open conversion link in new window</a
+      >
 
       <h2>Leave site link example</h2>
       <a href="https://travelcost.eu" onclick="pageAction('outbound_link')"
