@@ -29,8 +29,8 @@ if (verbose) {
   console.log(`Page Actions ${version} library initialized`);
 }
 pageActions.pageView();
-pageActions.registerVisibilityListener();
 reportQueuedActions();
+pageActions.registerVisibilityListener();
 
 // onView begin
 
@@ -70,7 +70,9 @@ function initializePageActions(config: PageActionsConfig | undefined): PageActio
   }
   const instance = new PageActions(config?.siteId ?? "");
   instance.accountId(config?.accountId ?? "");
-  instance.collector(config?.collector ?? "");
+  if (config?.collector) {
+    instance.collector(config?.collector);
+  }
   if (config?.group) {
     instance.group(config?.group);
   }
