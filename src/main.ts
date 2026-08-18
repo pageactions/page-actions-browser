@@ -2,7 +2,7 @@ import { PageActions, type ActionOptions } from "@pageactions/page-actions-js";
 import type { PageActionFunction, PageActionOnViewFunction } from "./types/functions.type";
 import type { PageActionsConfig } from "./types/config.type";
 import type { PageActionsQueue } from "./types/queue.type";
-import { createIntersectionCallback } from "./on_view/onViewMain";
+import { createIntersectionCallback } from "./on_view/intersectionCallback";
 import type { PageActionsOnViewOptions } from "./types/viewOptions.type";
 
 const version = "1.1.0";
@@ -46,19 +46,21 @@ function pageActionOnView(
     threshold: onViewOptions.threshold ?? 0.1,
   } as IntersectionObserverInit;
   if (elementsList.length > 0) {
-    const observer = new IntersectionObserver(
-      createIntersectionCallback(() => pageActions.action(type, options)),
-      observerOptions,
-    );
-    if (!observer) {
-      pageActions.action("err_no_observer", { firstOnly: true });
+    try {
+      const observer = new IntersectionObserver(
+        createIntersectionCallback(() => pageActions.action(type, options)),
+        observerOptions,
+      );
+      if (elementsList.length > 1) {
+        console.log(`pageActionOnView: Found multiple elements with id <${elementId}>`);
+      }
+      elementsList.forEach((element) => {
+        observer.observe(element);
+      });
+    } catch (error) {
+      console.error("Unable to register IntersectionObserver", error);
+      pageActions.action("pageActionOnView_not_supported", { firstOnly: true });
     }
-    if (elementsList.length > 1) {
-      console.log(`pageActionOnView: Found multiple elements with id <${elementId}>`);
-    }
-    elementsList.forEach((element) => {
-      observer.observe(element);
-    });
   } else {
     pageActions.action("err_onView_" + elementId);
     console.log(`pageActionOnView: Provided element with id <${elementId}> not found in document`);

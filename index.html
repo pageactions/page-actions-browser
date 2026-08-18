@@ -72,6 +72,9 @@
 
       <h2>Smooth scroll</h2>
       <button type="button" onclick="smoothScrollTo('footer-section')">Scroll down</button>
+      <div id="first-box" style="height: 100px; width: 100px; background-color: aqua">
+        On view event: view_first_box (default in view)
+      </div>
     </main>
     <div id="second-section" style="min-height: 100vh; background-color: #eee">
       <h2>Second section</h2>
@@ -102,6 +105,7 @@
     <script>
       window.addEventListener("load", function () {
         window.pageActionOnView("view_header", "page-header", { firstOnly: true });
+        window.pageActionOnView("view_first_box", "first-box", { firstOnly: true });
         window.pageActionOnView("view_second_box", "second-box", { firstOnly: true });
         window.pageActionOnView(
           "view_full_box",
