@@ -10,13 +10,21 @@
       addEventListener("DOMContentLoaded", (event) => {
         pageAction("third_domContentLoaded");
       });
+
+      function smoothScrollTo(elementId) {
+        console.log("Scroll to element with id: " + elementId);
+        const element = document.querySelector("#" + elementId);
+        console.log("Element", element);
+        element.scrollIntoView({ behavior: "smooth" });
+      }
     </script>
 
     <!-- Configure and load PageActions stub -->
     <script>
       window.pageActionsConfig = {
         siteId: "page-actions-browser-demo",
-        accountId: "532ea1f7-1f8d-4af0-bf97-4747265c4895",
+        accountId: "51081be9-581f-4d20-9b7a-91324f8ee358",
+        collector: "http://localhost:8084/collector",
         verbose: true,
       };
       window.pageActionsQueue = [];
@@ -54,9 +62,16 @@
       <a href="https://travelcost.eu" onclick="pageAction('outbound_link')"
         >Open conversion link in current window</a
       >
-
       <h2>Leave page but same site link example</h2>
       <a href="/" onclick="pageAction('same_site_link')">Open other page link in current window</a>
+
+      <h2>On page navigation (anchor)</h2>
+      <a href="#third-section" onclick="pageAction('nav_third')"
+        >Navigate to third section (instant)</a
+      >
+
+      <h2>Smooth scroll</h2>
+      <button type="button" onclick="smoothScrollTo('footer-section')">Scroll down</button>
     </main>
     <div id="second-section" style="min-height: 100vh; background-color: #eee">
       <h2>Second section</h2>
@@ -74,6 +89,10 @@
     </div>
     <div id="long-section" style="min-height: 300vh; background-color: #eee">
       <h2>Forth section - 3 times viewport height</h2>
+      <p>Some content</p>
+    </div>
+    <div id="footer-section" style="min-height: 50vh; background-color: #ddd">
+      <h2>Footer - last section</h2>
       <p>Some content</p>
     </div>
     <script type="module" src="/src/main.ts" async></script>

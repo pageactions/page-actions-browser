@@ -40,22 +40,28 @@ function pageActionOnView(
   options: ActionOptions = {},
   onViewOptions: PageActionsOnViewOptions = {},
 ) {
-  const element = document.querySelector("#" + elementId);
+  const elementsList = document.querySelectorAll("#" + elementId);
   const observerOptions = {
     root: null,
     threshold: onViewOptions.threshold ?? 0.1,
   } as IntersectionObserverInit;
-  if (element != null) {
-    new IntersectionObserver(
+  if (elementsList.length > 0) {
+    const observer = new IntersectionObserver(
       createIntersectionCallback(() => pageActions.action(type, options)),
       observerOptions,
-    ).observe(element);
-  } else {
-    if (verbose) {
-      console.log(
-        `pageActionOnView: Provided element with id <${elementId}> not found in document`,
-      );
+    );
+    if (!observer) {
+      pageActions.action("err_no_observer", { firstOnly: true });
     }
+    if (elementsList.length > 1) {
+      console.log(`pageActionOnView: Found multiple elements with id <${elementId}>`);
+    }
+    elementsList.forEach((element) => {
+      observer.observe(element);
+    });
+  } else {
+    pageActions.action("err_onView_" + elementId);
+    console.log(`pageActionOnView: Provided element with id <${elementId}> not found in document`);
   }
 }
 
