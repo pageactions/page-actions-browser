@@ -4,6 +4,7 @@ import type { PageActionsConfig } from "./types/config.type";
 import type { PageActionsQueue } from "./types/queue.type";
 import { createIntersectionCallback } from "./on_view/intersectionCallback";
 import type { PageActionsOnViewOptions } from "./types/viewOptions.type";
+import { createIntersectionObserver, onViewEventAttribute } from "./on_view/intersectionObserver";
 
 const version = "1.1.0";
 let verbose = true;
@@ -33,40 +34,39 @@ reportQueuedActions();
 pageActions.registerVisibilityListener();
 
 // onView begin
+let onViewObserver: IntersectionObserver | undefined = undefined;
+
+function enableOnViewListener(): void {
+  onViewObserver = createIntersectionObserver(pageActions)
+}
 
 function pageActionOnView(
   type: string,
   elementId: string,
   options: ActionOptions = {},
   onViewOptions: PageActionsOnViewOptions = {},
-) {
+): void {
+  if (!onViewObserver) {
+    console.log('Call PageActions.enableOnViewListener() before adding on view action')
+    return;
+  }
   const elementsList = document.querySelectorAll("#" + elementId);
-  const observerOptions = {
-    root: null,
-    threshold: onViewOptions.threshold ?? 0.1,
-  } as IntersectionObserverInit;
   if (elementsList.length > 0) {
-    try {
-      const observer = new IntersectionObserver(
-        createIntersectionCallback(() => pageActions.action(type, options)),
-        observerOptions,
-      );
-      if (elementsList.length > 1) {
-        console.log(`pageActionOnView: Found multiple elements with id <${elementId}>`);
-      }
-      elementsList.forEach((element) => {
-        observer.observe(element);
-      });
-    } catch (error) {
-      console.error("Unable to register IntersectionObserver", error);
-      pageActions.action("pageActionOnView_not_supported", { firstOnly: true });
+    if (elementsList.length > 1) {
+      console.log(`pageActionOnView: Found multiple elements with id <${elementId}>`);
     }
+    elementsList.forEach((element) => {
+      element.setAttribute(onViewEventAttribute, type);
+      onViewObserver?.observe(element);
+    });
   } else {
-    pageActions.action("err_onView_" + elementId);
+    pageActions.action("err_" + type);
     console.log(`pageActionOnView: Provided element with id <${elementId}> not found in document`);
   }
 }
 
+// onView init
+enableOnViewListener()
 window.pageActionOnView = pageActionOnView;
 
 // onView end
