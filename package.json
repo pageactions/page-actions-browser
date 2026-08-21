@@ -24,7 +24,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@pageactions/page-actions-js": "file:../page-actions-js"
+    "@pageactions/page-actions-js": "1.1.0"
   },
   "devDependencies": {
     "oxfmt": "^0.47.0",

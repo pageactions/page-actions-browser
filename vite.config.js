@@ -5,7 +5,8 @@ export default defineConfig({
     lib: {
       entry: "src/main.ts",
       name: "page-actions",
-      fileName: "page-actions",
+      formats: ["umd"],
+      fileName: () => `page-actions.min.js`,
     },
     rolldownOptions: {},
   },

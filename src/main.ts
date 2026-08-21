@@ -1,10 +1,13 @@
 import { PageActions, type ActionOptions } from "@pageactions/page-actions-js";
-import type { PageActionFunction, PageActionOnViewFunction } from "./types/functions.type";
+import type {
+  EnableOnViewListenerFunction,
+  PageActionFunction,
+  PageActionOnViewFunction,
+} from "./types/functions.type";
 import type { PageActionsConfig } from "./types/config.type";
 import type { PageActionsQueue } from "./types/queue.type";
-import { createIntersectionCallback } from "./on_view/intersectionCallback";
-import type { PageActionsOnViewOptions } from "./types/viewOptions.type";
 import { createIntersectionObserver, onViewEventAttribute } from "./on_view/intersectionObserver";
+import type { PageActionsOnViewOptions } from "./types/viewOptions.type";
 
 const version = "1.1.0";
 let verbose = true;
@@ -21,6 +24,7 @@ declare global {
     pageActionsConfig?: PageActionsConfig;
     pageActionsQueue?: PageActionsQueue;
     pageActionOnView: PageActionOnViewFunction;
+    enableOnViewListener: EnableOnViewListenerFunction;
   }
 }
 
@@ -36,18 +40,13 @@ pageActions.registerVisibilityListener();
 // onView begin
 let onViewObserver: IntersectionObserver | undefined = undefined;
 
-function enableOnViewListener(): void {
-  onViewObserver = createIntersectionObserver(pageActions)
+function enableOnViewListener(onViewOptions: PageActionsOnViewOptions = {}): void {
+  onViewObserver = createIntersectionObserver(pageActions, onViewOptions);
 }
 
-function pageActionOnView(
-  type: string,
-  elementId: string,
-  options: ActionOptions = {},
-  onViewOptions: PageActionsOnViewOptions = {},
-): void {
+function pageActionOnView(type: string, elementId: string): void {
   if (!onViewObserver) {
-    console.log('Call PageActions.enableOnViewListener() before adding on view action')
+    console.log("Call PageActions.enableOnViewListener() before registering an onView action");
     return;
   }
   const elementsList = document.querySelectorAll("#" + elementId);
@@ -66,8 +65,8 @@ function pageActionOnView(
 }
 
 // onView init
-enableOnViewListener()
 window.pageActionOnView = pageActionOnView;
+window.enableOnViewListener = enableOnViewListener;
 
 // onView end
 

@@ -2,11 +2,11 @@ import type { PageActions } from "@pageactions/page-actions-js";
 import type { PageActionsOnViewOptions } from "../types/viewOptions.type";
 import { createIntersectionCallback } from "./intersectionCallback";
 
-export const onViewEventAttribute = "data-onview-event"
+export const onViewEventAttribute = "data-onview-event";
 
 export function createIntersectionObserver(
   pageActions: PageActions,
-  onViewOptions: PageActionsOnViewOptions = {},
+  onViewOptions: PageActionsOnViewOptions,
 ): IntersectionObserver | undefined {
   try {
     const observerOptions = {
@@ -18,7 +18,7 @@ export function createIntersectionObserver(
         const element = entry.target;
         const eventName = element.getAttribute(onViewEventAttribute);
         if (eventName) {
-          pageActions.action(eventName, { timestamp: entry.time, firstOnly: true })
+          pageActions.action(eventName, { firstOnly: true });
         }
       }),
       observerOptions,
