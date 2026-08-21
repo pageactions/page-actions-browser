@@ -9,7 +9,7 @@ import type { PageActionsQueue } from "./types/queue.type";
 import { createIntersectionObserver, onViewEventAttribute } from "./on_view/intersectionObserver";
 import type { PageActionsOnViewOptions } from "./types/viewOptions.type";
 
-const version = "1.1.0";
+const version = "1.2.0";
 let verbose = true;
 
 export let pageActions: PageActions = initializePageActions(window.pageActionsConfig);
